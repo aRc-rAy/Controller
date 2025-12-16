@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Auto Clicker Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    #status {
+      margin-top: 20px;
+      font-weight: bold;
+      color: green;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Auto Clicker (30s Interval)</h1>
+  <p>Click anywhere on the page to set the target position. Then press "Start".</p>
+  <button id="startBtn">Start</button>
+  <button id="stopBtn">Stop</button>
+  <div id="status">No target selected yet.</div>
+
+  <script>
+    let targetX = null;
+    let targetY = null;
+    let intervalId = null;
+
+    // Capture click position
+    document.addEventListener("click", function(e) {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      document.getElementById("status").textContent =
+        `Target set at (${targetX}, ${targetY})`;
+    });
+
+    // Function to auto-click
+    function autoClick(x, y) {
+      const el = document.elementFromPoint(x, y);
+      if (el) {
+        el.click();
+        console.log(`Clicked at (${x}, ${y})`);
+        document.getElementById("status").textContent =
+          `Auto-clicked at (${x}, ${y})`;
+      }
+    }
+
+    // Start auto-clicking every 30 seconds
+    document.getElementById("startBtn").addEventListener("click", function() {
+      if (targetX !== null && targetY !== null) {
+        if (!intervalId) {
+          intervalId = setInterval(() => autoClick(targetX, targetY), 30000);
+          document.getElementById("status").textContent =
+            `Auto-clicking every 30s at (${targetX}, ${targetY})`;
+        }
+      } else {
+        alert("Please click somewhere on the page first to set a target.");
+      }
+    });
+
+    // Stop auto-clicking
+    document.getElementById("stopBtn").addEventListener("click", function() {
+      if (intervalId) {
+        clearInterval(intervalId);
+        intervalId = null;
+        document.getElementById("status").textContent = "Stopped auto-clicking.";
+      }
+    });
+  </script>
+</body>
+</html>
